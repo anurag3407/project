@@ -220,8 +220,8 @@ export default function DashboardPreview() {
                             agent.status === "Active"
                               ? agent.color
                               : agent.status === "Processing"
-                              ? "#EAB308"
-                              : "#64748B",
+                                ? "#EAB308"
+                                : "#64748B",
                         }}
                       />
                     </span>
@@ -232,8 +232,8 @@ export default function DashboardPreview() {
                           agent.status === "Active"
                             ? agent.color
                             : agent.status === "Processing"
-                            ? "#EAB308"
-                            : "#64748B",
+                              ? "#EAB308"
+                              : "#64748B",
                       }}
                     >
                       {agent.status}
