@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* ============================================================
+   HireFlow AI — Design System
+   Deep Dark / Noir Theme with Electric Blue Accents
+   ============================================================ */
+
+@theme inline {
+  /* ── Color Palette ─────────────────────────────────── */
+  --color-hf-dark: #020617;
+  --color-hf-navy: #0F172A;
+  --color-hf-surface: #1E293B;
+  --color-hf-surface-light: #334155;
+  --color-hf-cyan: #22D3EE;
+  --color-hf-blue: #3B82F6;
+  --color-hf-purple: #8B5CF6;
+  --color-hf-white: #F8FAFC;
+  --color-hf-muted: #94A3B8;
+  --color-hf-border: rgba(255, 255, 255, 0.08);
+  --color-hf-border-light: rgba(255, 255, 255, 0.15);
+  --color-hf-glass: rgba(15, 23, 42, 0.6);
+  --color-hf-glass-heavy: rgba(15, 23, 42, 0.85);
+  --color-hf-green: #22C55E;
+  --color-hf-red: #EF4444;
+  --color-hf-yellow: #EAB308;
+
+  /* ── Fonts ─────────────────────────────────── */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* ── Animations ─────────────────────────────────── */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-typing: typing 3s steps(40) infinite;
+  --animate-gradient-x: gradient-x 3s ease infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-bounce-subtle: bounce-subtle 3s ease-in-out infinite;
+}
+
+/* ── Keyframes ───────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotateX(2deg); }
+  50% { transform: translateY(-20px) rotateX(0deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; filter: blur(20px); }
+  50% { opacity: 1; filter: blur(30px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes typing {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes log-fade-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cursor-trail {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ── Base Styles ─────────────────────────────────────── */
+* {
+  cursor: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-hf-dark);
+  color: var(--color-hf-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-hf-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-hf-surface-light);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-hf-blue);
+}
+
+/* ── Selection ───────────────────────────────────────── */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #fff;
+}
+
+/* ── Gradient Text ───────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #22D3EE 0%, #3B82F6 50%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-reverse {
+  background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 50%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glassmorphism ───────────────────────────────────── */
+.glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-heavy {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
+}
+
+/* ── Shimmer Button ──────────────────────────────────── */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #22D3EE 0%, #3B82F6 50%, #8B5CF6 100%);
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+  transition: all 0.3s ease;
+}
+
+.btn-shimmer:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.5), 0 0 60px rgba(34, 211, 238, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, #22D3EE, #3B82F6, #8B5CF6);
+  border-radius: inherit;
+  z-index: -1;
+  filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-shimmer:hover::after {
+  opacity: 0.6;
+}
+
+/* ── Glow Effects ────────────────────────────────────── */
+.glow-blue {
+  box-shadow: 0 0 60px rgba(59, 130, 246, 0.15),
+              0 0 120px rgba(59, 130, 246, 0.05);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 60px rgba(34, 211, 238, 0.15),
+              0 0 120px rgba(34, 211, 238, 0.05);
+}
+
+/* ── Mesh Gradient Background ────────────────────────── */
+.mesh-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(139, 92, 246, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(34, 211, 238, 0.06), transparent);
+}
+
+/* ── Animated connection lines ───────────────────────── */
+.pulse-line {
+  stroke-dasharray: 8 4;
+  animation: dash-flow 1s linear infinite;
+}
+
+/* ── Log entry animation ─────────────────────────────── */
+.log-entry {
+  animation: log-fade-in 0.3s ease forwards;
+}
+
+/* ── Grid pattern background ─────────────────────────── */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
